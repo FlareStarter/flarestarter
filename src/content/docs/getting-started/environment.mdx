@@ -25,6 +25,44 @@ description: 了解 FlareStarter 需要配置哪些环境变量以及它们的�
   }}
 />
 
+## 社交登录 (OAuth，可选)
+
+所有社交登录都可留空：留空即隐藏对应按钮；配置了 id 但漏掉 secret 会在启动校验时报错。
+
+<TypeTable
+  type={{
+    GOOGLE_CLIENT_ID: {
+      description: 'Google OAuth Client ID（与 SECRET 成对配置）',
+      type: 'string',
+    },
+    GOOGLE_CLIENT_SECRET: {
+      description: 'Google OAuth Client Secret',
+      type: 'string',
+    },
+    GITHUB_CLIENT_ID: {
+      description: 'GitHub OAuth Client ID（与 SECRET 成对配置）',
+      type: 'string',
+    },
+    GITHUB_CLIENT_SECRET: {
+      description: 'GitHub OAuth Client Secret',
+      type: 'string',
+    },
+    ANYOAUTH_CLIENT_ID: {
+      description: 'AnyOAuth 项目 Client ID（与 SECRET 成对配置；回调地址 /api/auth/oauth2/callback/anyoauth）',
+      type: 'string',
+    },
+    ANYOAUTH_CLIENT_SECRET: {
+      description: 'AnyOAuth 项目 Client Secret',
+      type: 'string',
+    },
+    ANYOAUTH_PROVIDER: {
+      description: 'AnyOAuth 上游登录方式：google（默认）、github 或 email',
+      type: 'string',
+      default: 'google',
+    },
+  }}
+/>
+
 ## 数据库 (D1)
 无需在此处配置数据库账号密码。Cloudflare D1 使用绑定的 Database ID，详情请见 [部署到 Cloudflare](/docs/getting-started/deploy)。
 

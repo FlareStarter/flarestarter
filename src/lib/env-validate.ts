@@ -34,6 +34,9 @@ const envSchema = z
     GOOGLE_CLIENT_SECRET: optional,
     GITHUB_CLIENT_ID: optional,
     GITHUB_CLIENT_SECRET: optional,
+    ANYOAUTH_CLIENT_ID: optional,
+    ANYOAUTH_CLIENT_SECRET: optional,
+    ANYOAUTH_PROVIDER: optional,
     STRIPE_SECRET_KEY: optional,
     STRIPE_WEBHOOK_SECRET: optional,
     STRIPE_PRICE_PRO_MONTHLY: optional,
@@ -56,6 +59,7 @@ const envSchema = z
     }
     pair('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'Google OAuth')
     pair('GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET', 'GitHub OAuth')
+    pair('ANYOAUTH_CLIENT_ID', 'ANYOAUTH_CLIENT_SECRET', 'AnyOAuth')
     pair('TURNSTILE_SITE_KEY', 'TURNSTILE_SECRET_KEY', 'Turnstile')
 
     // A Stripe secret key with no webhook secret means webhooks fail signature

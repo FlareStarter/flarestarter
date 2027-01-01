@@ -17,6 +17,12 @@ title: "认证"
   必须点验证邮件里的链接才能登录。验证 / 重置密码邮件经 [邮件](/docs/features/email) 发送。
 - **社交登录**:`socialProviders` 只在对应 env 成对存在时启用(`GOOGLE_CLIENT_ID/SECRET`、
   `GITHUB_CLIENT_ID/SECRET`)。留空 → 该按钮不显示(优雅降级)。
+- **AnyOAuth(可选)**:再配置一对 `ANYOAUTH_CLIENT_ID/SECRET` 即可多出一个 **AnyOAuth** 按钮
+  (`buildAnyOAuthConfig`, `src/features/auth/anyoauth.ts`),走 Better Auth 的 `genericOAuth` 插件:
+  PKCE S256,授权 `https://api.anyoauth.com/authorize`、换取 token `/v1/token`、读取标准化的
+  `/v1/profile`(用 `subject` 作为账号 ID)。`ANYOAUTH_PROVIDER` 可选 `google`(默认)/`github`/`email`,
+  决定 AnyOAuth 侧使用哪个上游登录方式。回调地址为 `http://localhost:3000/api/auth/oauth2/callback/anyoauth`
+  (生产换成 `BETTER_AUTH_URL` 域名),需在 AnyOAuth 项目里登记完全一致。留空 → 按钮不显示。
 - **角色**:`admin()` 插件 + 一个 `databaseHook` —— 注册时若邮箱命中 `ADMIN_EMAILS` 则写入
   `admin` 角色,否则 `user`。详见 [基础 Admin](/docs/features/admin)。
 - **Bot 防护**:`captcha`(Cloudflare Turnstile)插件仅在设了 `TURNSTILE_SECRET_KEY` 时挂载。
@@ -42,6 +48,10 @@ authClient.signUp.email({ email, password, name })
 
 - **开启 Google / GitHub 登录**:去对应平台建 OAuth 应用,把 client id/secret 填进 env
   (本地 `.dev.vars`、生产 `wrangler secret put`),按钮自动出现。
+- **开启 AnyOAuth 登录**:在 [AnyOAuth](https://anyoauth.com) 建项目,回调地址填
+  `http://localhost:3000/api/auth/oauth2/callback/anyoauth`(线上用你的域名),再把
+  `ANYOAUTH_CLIENT_ID`、`ANYOAUTH_CLIENT_SECRET`(及可选的 `ANYOAUTH_PROVIDER`)填进 env,
+  登录/注册页就会出现 **Continue with AnyOAuth** 按钮。
 - **给用户加字段**:改 `src/features/auth/auth.schema.ts`,再 `pnpm db:generate` +
   迁移(见 [迁移与种子](/docs/getting-started/migrations))。
 - **关掉邮箱验证**:把 `requireEmailVerification` 设为 `false`(不推荐生产环境这么做)。

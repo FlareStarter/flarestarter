@@ -12,6 +12,12 @@ GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
+# AnyOAuth (optional) — one OAuth 2.0 broker for Google, GitHub and passwordless email.
+# Callback URL to register in AnyOAuth: http://localhost:3000/api/auth/oauth2/callback/anyoauth
+ANYOAUTH_CLIENT_ID=
+ANYOAUTH_CLIENT_SECRET=
+# Upstream provider AnyOAuth should use: google (default), github or email
+ANYOAUTH_PROVIDER=google
 # Stripe — blank disables billing. Forward webhooks locally with `stripe listen`.
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
