@@ -1,9 +1,10 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { admin, captcha } from 'better-auth/plugins'
+import { admin, captcha, genericOAuth } from 'better-auth/plugins'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import type { DB } from '@/db/client'
 import * as schema from './auth.schema'
+import { buildAnyOAuthConfig } from './anyoauth'
 import { sendEmail } from '@/features/email/email.server'
 import { negotiateLocale, defaultLocale, type Locale } from '@/features/i18n/locale'
 import { isAdminEmail } from '@/features/admin/is-admin'
@@ -15,6 +16,9 @@ export interface AuthEnv {
   GOOGLE_CLIENT_SECRET?: string
   GITHUB_CLIENT_ID?: string
   GITHUB_CLIENT_SECRET?: string
+  ANYOAUTH_CLIENT_ID?: string
+  ANYOAUTH_CLIENT_SECRET?: string
+  ANYOAUTH_PROVIDER?: string
   ADMIN_EMAILS?: string
   TURNSTILE_SECRET_KEY?: string
   RESEND_API_KEY?: string
@@ -43,6 +47,7 @@ function socialProviders(e: AuthEnv) {
 }
 
 export function createAuth(authEnv: AuthEnv, db: DB) {
+  const anyOAuth = buildAnyOAuthConfig(authEnv)
   return betterAuth({
     secret: authEnv.BETTER_AUTH_SECRET,
     baseURL: authEnv.BETTER_AUTH_URL,
@@ -118,6 +123,7 @@ export function createAuth(authEnv: AuthEnv, db: DB) {
       ...(authEnv.TURNSTILE_SECRET_KEY
         ? [captcha({ provider: 'cloudflare-turnstile', secretKey: authEnv.TURNSTILE_SECRET_KEY })]
         : []),
+      ...(anyOAuth ? [genericOAuth({ config: [anyOAuth] })] : []),
     ],
   })
 }

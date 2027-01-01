@@ -1,8 +1,9 @@
-import { Github } from 'lucide-react'
+import { Github, KeyRound } from 'lucide-react'
 import { useTranslation } from '@/features/i18n/provider'
 import { signIn } from '@/features/auth/auth.client'
+import { ANYOAUTH_PROVIDER_ID, type SocialProvider } from '@/features/auth/anyoauth'
 
-const LABELS: Record<'google' | 'github', string> = { google: 'Google', github: 'GitHub' }
+const LABELS: Record<SocialProvider, string> = { google: 'Google', github: 'GitHub', anyoauth: 'AnyOAuth' }
 
 function GoogleIcon() {
   return (
@@ -15,7 +16,14 @@ function GoogleIcon() {
   )
 }
 
-export function SocialButtons({ providers }: { providers: Array<'google' | 'github'> }) {
+function signInWithProvider(provider: SocialProvider) {
+  if (provider === ANYOAUTH_PROVIDER_ID) {
+    return signIn.oauth2({ providerId: ANYOAUTH_PROVIDER_ID, callbackURL: '/app' })
+  }
+  return signIn.social({ provider, callbackURL: '/app' })
+}
+
+export function SocialButtons({ providers }: { providers: SocialProvider[] }) {
   const { t } = useTranslation()
   if (providers.length === 0) return null
   return (
@@ -27,9 +35,9 @@ export function SocialButtons({ providers }: { providers: Array<'google' | 'gith
             key={p}
             type="button"
             className="social-btn"
-            onClick={() => signIn.social({ provider: p, callbackURL: '/app' })}
+            onClick={() => signInWithProvider(p)}
           >
-            {p === 'google' ? <GoogleIcon /> : <Github size={17} />}
+            {p === 'google' ? <GoogleIcon /> : p === 'github' ? <Github size={17} /> : <KeyRound size={17} />}
             {t('auth.continueWith', { provider: LABELS[p] })}
           </button>
         ))}

@@ -35,6 +35,15 @@ test('half an OAuth pair is an error; a full pair is fine', () => {
   expect(validateEnv({ ...ok, GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 's' }).errors).toEqual([])
 })
 
+test('half an AnyOAuth pair is an error; a full pair is fine', () => {
+  expect(validateEnv({ ...ok, ANYOAUTH_CLIENT_ID: 'id' }).errors).toEqual([
+    expect.stringContaining('AnyOAuth'),
+  ])
+  expect(
+    validateEnv({ ...ok, ANYOAUTH_CLIENT_ID: 'id', ANYOAUTH_CLIENT_SECRET: 's' }).errors,
+  ).toEqual([])
+})
+
 test('half a Turnstile pair is an error; a full pair is fine', () => {
   expect(validateEnv({ ...ok, TURNSTILE_SITE_KEY: 'k' }).errors).toEqual([
     expect.stringContaining('Turnstile'),

@@ -1,9 +1,9 @@
 import { createAuthClient } from 'better-auth/react'
-import { adminClient } from 'better-auth/client/plugins'
+import { adminClient, genericOAuthClient } from 'better-auth/client/plugins'
 
 export const authClient = createAuthClient({
   baseURL: typeof window !== 'undefined' ? window.location.origin : undefined,
-  plugins: [adminClient()],
+  plugins: [adminClient(), genericOAuthClient()],
 })
 
 // NOTE: The template named this `forgetPassword`, but better-auth@1.6.x exposes

@@ -9,6 +9,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { redirect } from '@tanstack/react-router'
 import { env } from '@/lib/env'
 import { readUser } from './readUser.server'
+import { enabledSocialProviders } from './anyoauth'
 
 export const getOptionalUser = createServerFn({ method: 'GET' }).handler(
   async (): Promise<{ id: string; email: string } | null> => readUser(),
@@ -24,12 +25,9 @@ export const requireUser = createServerFn({ method: 'GET' })
     return user
   })
 
-export const getEnabledSocialProviders = createServerFn({ method: 'GET' }).handler(async () => {
-  const out: Array<'google' | 'github'> = []
-  if (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) out.push('google')
-  if (env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET) out.push('github')
-  return out
-})
+export const getEnabledSocialProviders = createServerFn({ method: 'GET' }).handler(async () =>
+  enabledSocialProviders(env),
+)
 
 /** Public Turnstile site key for the auth forms, or null when bot protection is off. */
 export const getTurnstileSiteKey = createServerFn({ method: 'GET' }).handler(
